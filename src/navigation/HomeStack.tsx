@@ -9,23 +9,25 @@ import { Routes } from "./routes";
 import type { HomeStackParamList } from "./routes";
 import HomeScreen from "@/screens/HomeScreen";
 import AddTaskScreen from "@/screens/AddTaskScreen";
+import { useTheme } from "@/hooks/useTheme";
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
 
 export default function HomeStack(): React.JSX.Element {
+	const { colors,fontWeight } = useTheme();
 	return (
 		<Stack.Navigator
 			initialRouteName={Routes.HOME}
 			screenOptions={{
-				headerStyle: { backgroundColor: "#fff" },
-				headerTintColor: "#000",
-				headerTitleStyle: { fontWeight: "700" },
+				headerStyle: { backgroundColor: colors.background},
+				headerTintColor: colors.text,
+				headerTitleStyle: { fontWeight: fontWeight.bold },
 			}}
 		>
 			<Stack.Screen
 				name={Routes.HOME}
 				component={HomeScreen}
-				options={{ title: "내 일정", headerShown: false }}
+				options={{ title: "내 일정" }}
 			/>
 			<Stack.Screen
 				name={Routes.ADD_TASK}
